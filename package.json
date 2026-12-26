@@ -1,0 +1,202 @@
+{
+  "name": "ghosttype",
+  "displayName": "GhostType - Live Coding & Scripted Typing",
+  "description": "Pretend to type any finished code file live on stage (character-by-character + smart Tab completion) or drive it via HTTP/CLI scripts for automated video recording.",
+  "version": "0.1.0",
+  "publisher": "di404",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/di404/GhostType.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "live coding",
+    "demo",
+    "presentation",
+    "hacker typer",
+    "typing simulator",
+    "agent",
+    "recording"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ghosttype.startFromFile",
+        "title": "Start Demo from File...",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.startFromActiveFile",
+        "title": "Start Demo from Current File",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.startFromVersions",
+        "title": "Start Multi-Version Demo (Select Files)...",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.nextStage",
+        "title": "Next Version Stage",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.stop",
+        "title": "Stop Demo",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.togglePause",
+        "title": "Pause / Resume Demo",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.reset",
+        "title": "Reset Demo to Beginning",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.autoplay",
+        "title": "Autoplay Current Demo",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.runScriptFile",
+        "title": "Run Script File (.json)...",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.tab",
+        "title": "Smart Tab Complete",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.completeLine",
+        "title": "Complete Current Line",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.enter",
+        "title": "Next Line (Enter)",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.backspace",
+        "title": "Step Back (Backspace)",
+        "category": "GhostType"
+      },
+      {
+        "command": "ghosttype.showServerInfo",
+        "title": "Show Control Server Info",
+        "category": "GhostType"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ghosttype.startFromFile",
+          "group": "navigation@99"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "ghosttype.tab",
+        "key": "tab",
+        "when": "editorTextFocus && ghosttype.active && !ghosttype.paused"
+      },
+      {
+        "command": "ghosttype.completeLine",
+        "key": "shift+tab",
+        "when": "editorTextFocus && ghosttype.active && !ghosttype.paused"
+      },
+      {
+        "command": "ghosttype.enter",
+        "key": "enter",
+        "when": "editorTextFocus && ghosttype.active && !ghosttype.paused"
+      },
+      {
+        "command": "ghosttype.backspace",
+        "key": "backspace",
+        "when": "editorTextFocus && ghosttype.active && !ghosttype.paused"
+      },
+      {
+        "command": "ghosttype.stop",
+        "key": "escape",
+        "when": "editorTextFocus && ghosttype.active"
+      },
+      {
+        "command": "ghosttype.nextStage",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus && ghosttype.active"
+      }
+    ],
+    "configuration": {
+      "title": "GhostType",
+      "properties": {
+        "ghosttype.serverEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the local HTTP control server (127.0.0.1) so scripts and Agents can drive GhostType."
+        },
+        "ghosttype.serverPort": {
+          "type": "number",
+          "default": 37123,
+          "description": "Port for the local GhostType HTTP control server. Use 0 to pick a random available port."
+        },
+        "ghosttype.autoIndent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically include leading indentation when moving to a new line."
+        },
+        "ghosttype.showCompletionHint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show dimmed inline ghost text previewing what Tab will complete."
+        },
+        "ghosttype.charsPerKeystroke": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Number of characters emitted per keystroke in manual typing mode."
+        },
+        "ghosttype.defaultWpm": {
+          "type": "number",
+          "default": 95,
+          "minimum": 10,
+          "maximum": 600,
+          "description": "Default typing speed (words per minute) used by Autoplay."
+        },
+        "ghosttype.hideStatusBar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Hide the GhostType status bar indicator for ultra-clean video recording."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.5.0"
+  }
+}

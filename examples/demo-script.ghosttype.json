@@ -1,0 +1,47 @@
+{
+  "steps": [
+    {
+      "action": "load",
+      "targetPath": "./live_app.js",
+      "clearTarget": true,
+      "versions": [
+        { "label": "v1-basic", "file": "./v1_basic.js" },
+        { "label": "v2-cache", "file": "./v2_cache.js" },
+        { "label": "v3-stats", "file": "./v3_stats.js" }
+      ]
+    },
+    { "action": "wait", "ms": 600 },
+    {
+      "action": "autoplay",
+      "wpm": 100,
+      "tabRate": 0.3,
+      "typoRate": 0.015,
+      "autoSaveStage": true
+    },
+    { "action": "terminal", "text": "node examples/live_app.js" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "focusEditor" },
+    { "action": "nextStage" },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "autoplay",
+      "wpm": 105,
+      "tabRate": 0.3,
+      "typoRate": 0.01,
+      "autoSaveStage": true
+    },
+    { "action": "terminal", "text": "node examples/live_app.js" },
+    { "action": "wait", "ms": 1800 },
+    { "action": "focusEditor" },
+    { "action": "nextStage" },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "autoplay",
+      "wpm": 110,
+      "tabRate": 0.35,
+      "typoRate": 0,
+      "autoSaveStage": true
+    },
+    { "action": "terminal", "text": "node examples/live_app.js" }
+  ]
+}
